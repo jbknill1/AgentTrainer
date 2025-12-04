@@ -1,0 +1,7 @@
+numpy
+gymnasium
+torch
+matplotlib
+# add other libs your project needs, e.g.:
+gymnasium[box2d]
+box2d-py   # only if you need it and it builds OK in this container

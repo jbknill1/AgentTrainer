@@ -1,0 +1,32 @@
+{
+  "name": "AgentTrainer_Dev_Container",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "remoteEnv": {
+    "DISPLAY": ":99",
+    "QT_X11_GL_PLUGIN": "libqglxintegration.so"
+  },
+  "postCreateCommand": "python -m pip install --upgrade pip setuptools wheel && if [ -f requirements.txt ]; then pip install -r requirements.txt; fi && pip install -e /workspace && Xvfb :99 -screen 0 1024x768x24 &",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-vscode.cpptools"
+      ],
+        "settings": {
+            "python.defaultInterpreterPath": "/usr/local/bin/python",
+            "python.analysis.typeCheckingMode": "basic",
+            "python.formatting.provider": "black",
+            "python.linting.enabled": true,
+            "python.linting.pylintEnabled": true,
+            "python.linting.flake8Enabled": true
+        }
+    }
+  },
+  "forwardPorts": [8888],
+  "remoteUser": "devuser"
+}

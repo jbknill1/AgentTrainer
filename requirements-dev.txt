@@ -1,0 +1,13 @@
+# Core dependencies
+numpy
+gymnasium
+torch
+matplotlib
+
+# Development and testing
+pytest>=7.0
+pytest-cov
+black
+flake8
+pylint
+mypy

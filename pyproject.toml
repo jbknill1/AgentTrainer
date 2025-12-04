@@ -1,0 +1,94 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools-scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "AgentTrainer"
+version = "0.1.0"
+description = "A Python framework for training reinforcement learning agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Josh B", email = "your.email@example.com"}
+]
+keywords = ["reinforcement-learning", "RL", "Q-learning", "policy-gradient", "actor-critic"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy",
+    "gymnasium",
+    "torch",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "flake8",
+    "pylint",
+    "mypy",
+    "sphinx",
+    "sphinx-rtd-theme",
+]
+box2d = [
+    "box2d-py",
+    "gymnasium[box2d]",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/AgentTrainer"
+Documentation = "https://github.com/yourusername/AgentTrainer#readme"
+Repository = "https://github.com/yourusername/AgentTrainer.git"
+Issues = "https://github.com/yourusername/AgentTrainer/issues"
+
+[tool.setuptools]
+packages = ["AgentTrainer"]
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.pylint.messages_control]
+disable = [
+    "C0330", "C0326",  # bad-whitespace
+]
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["AgentTrainer/Tests"]
+python_files = ["t*.py"]
+addopts = "-v --tb=short"
